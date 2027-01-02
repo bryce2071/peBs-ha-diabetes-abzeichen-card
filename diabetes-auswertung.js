@@ -23,7 +23,7 @@
  *
  * Gezählt werden nur Tage mit mindestens 70 % Sensordaten. Rekorde gibt es erst nach 7 gültigen Tagen.
  */
-const DA_VERSION = "1.7.0";
+const DA_VERSION = "1.7.1";
 const DA_HERKUNFT = "peBs Diabetes-Auswertung";
 
 const DA_TAG = 864e5;
@@ -2676,7 +2676,7 @@ function daWg(karte, id, titel, bereich, text = "") {
 }
 
 // Erklärung der Leiste (zugeklappt) für Karten ohne eigene Erklärung
-const DA_WG_ERKL = "<b>Kopieren</b>, <b>Teilen</b>, <b>Als Aufgabe</b> und <b>Claude fragen</b>: Teilen schickt den Text an eine App (in der Android-App von Home Assistant „Teilen mit …“, dort „Nur einmal“ wählen), Als Aufgabe öffnet das Formular von peBs Familienaufgaben vorausgefüllt (Tag #Gesundheit), Claude fragen schickt die Frage samt Text an den peBs Assistenten – die Antwort steht darunter. Die Werte verlassen Home Assistant nur, wenn du teilst oder fragst; Claude gibt keine Therapie-Empfehlung. Unter der letzten Antwort von Claude steht <b>Antworten</b> (neu in 1.5): Das Feld öffnet sich genau dort, und Claude sieht beim Antworten seine Antwort davor. Im Textfeld zum Fragen bzw. Antworten steht oben rechts ein <b>✕</b> (neu in 1.6), sobald etwas drinsteht und du darin schreibst: Ein Tipp darauf leert das Feld, Strg+Z holt den Text gleich danach zurück.";
+const DA_WG_ERKL = "<b>Kopieren</b>, <b>Teilen</b>, <b>Als Aufgabe</b> und <b>Claude fragen</b>: Teilen schickt den Text an eine App (in der Android-App von Home Assistant „Teilen mit …“, dort „Nur einmal“ wählen), Als Aufgabe öffnet das Formular von peBs Familienaufgaben vorausgefüllt (Tag #Gesundheit), Claude fragen schickt die Frage samt Text an den peBs Assistenten – die Antwort steht darunter. Die Werte verlassen Home Assistant nur, wenn du teilst oder fragst; Claude gibt keine Therapie-Empfehlung. Unter der letzten Antwort von Claude steht <b>Antworten</b> (neu in 1.5): Das Feld öffnet sich genau dort, und Claude sieht beim Antworten seine Antwort davor.";
 
 // Kleines Fragezeichen am Kopf der Karte (ab 1.7.0, Regel für alle peBs-Karten): Die Erklärung steht nicht mehr als Zeile
 // „So funktioniert's“ unten in der Karte, sondern hinter einem kleinen grünen Fragezeichen rechts in der Kopfzeile. Tippen
@@ -2708,7 +2708,7 @@ function daHilfeK(karte, key, titel, html) {
   const text = `<div class="hk-text" data-hk-text="${key}"${auf ? "" : " hidden"}><div class="hk-inhalt">${html}</div><button type="button" class="hk-zu" data-hk="${key}"><ha-icon icon="mdi:chevron-up"></ha-icon>Zuklappen</button></div>`;
   return { knopf, text };
 }
-const DA_HK_ERKL = "<p><b>Kleines Fragezeichen (neu in 1.7):</b> Diese Erklärung steht hinter dem kleinen grünen Fragezeichen rechts in der Kopfzeile der Karte – Tippen öffnet sie, ein zweiter Tipp oder „Zuklappen“ schließt sie.</p>";
+const DA_HK_ERKL = "<p><b>Kleines Fragezeichen (neu in 1.7):</b> Diese Erklärung steht hinter dem kleinen grünen Fragezeichen rechts in der Kopfzeile der Karte – Tippen öffnet sie, ein zweiter Tipp oder „Zuklappen“ schließt sie.</p><p><b>Markieren und kopieren:</b> Texte und Zahlen lange antippen (Handy, Tablet) oder mit der Maus ziehen bzw. doppelt klicken – dann wie gewohnt kopieren. Solange etwas markiert ist, zeichnet sich die Karte nicht neu, damit die Markierung bleibt; danach holt sie es nach.</p><p><b>✕ zum Leeren (neu in 1.6):</b> Im Textfeld zum Fragen bzw. Antworten steht oben rechts ein ✕, sobald etwas drinsteht und du darin schreibst. Ein Tipp darauf leert das Feld, Strg+Z holt den Text gleich danach zurück.</p><p><b>Volle Breite:</b> Die Karte nutzt immer die ganze Breite des Fensters – am Handy, am Tablet und am Rechner.</p>";
 
 // ----- Karte: Abzeichen -------------------------------------------------------------------------------------------
 
@@ -2869,8 +2869,8 @@ class DiabetesAbzeichen extends DaBasis {
       DA_REIHE.map((id) => `<li><b>${daEsc(DA_ABZ[id].name)}:</b> ${daEsc(DA_ABZ[id].regel)}</li>`).join("") +
       `</ul><p>Gewertet werden nur Tage mit mindestens 70 % Sensordaten. Rekorde gibt es erst, wenn mindestens 7 gültige ` +
       `Tage davor liegen. Abzeichen für heute sind vorläufig (gestrichelt) und gibt es ab 6 Stunden Sensordaten, ` +
-      `einen Rekordkurs ab 12 Stunden.</p><p>Texte und Zahlen lassen sich markieren und kopieren (lange antippen bzw. mit der Maus ` +
-      `ziehen); ein Tipp auf ein Abzeichen oder einen Balken zeigt dessen Erklärung als Zettel mit „Kopieren“.</p>` +
+      `einen Rekordkurs ab 12 Stunden.</p><p>Ein Tipp auf ein Abzeichen oder einen Balken zeigt dessen ` +
+      `Erklärung als Zettel mit „Kopieren“.</p>` +
       `<p><b>Ansicht bleibt stehen (neu in 1.4):</b> Was du antippst, bleibt an seiner Stelle auf dem Bildschirm – auch wenn die Karte neu zeichnet oder kurz lädt. Verschwindet es (etwa weil es erledigt ist), rückt das Nächste an seinen Platz. Aufgeklapptes rollt nur so weit ins Bild, dass sein Anfang zu sehen ist – nie mehr von selbst ganz nach oben. Sobald du selbst rollst, hält die Karte nichts mehr fest.</p>` +
       `<p>Unter Heute, dem letzten Tag, der letzten Woche, den Serien und den Rekorden stehen ${DA_WG_ERKL}</p>` +
       `<p><b>Kompakte Leiste (z. B. auf dem Haupt-Tab):</b> Mit der Ansicht „Kompakt“ zeigt ` +
